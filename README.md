@@ -8,7 +8,7 @@
 > It is based on [traumzip/Ounce2NX](https://github.com/traumzip/Ounce2NX). For
 > Splatoon Raiders see
 > [bl3ff0/Ounce2NX](https://github.com/bl3ff0/Ounce2NX); for the other games,
-> use the original project. There are no releases: [build it](docs/building.md).
+> use the original project. There is a [pre-release](https://github.com/bl3ff0/Ounce2NX-MarioKartWorld/releases) with the title only; the rest you [build](docs/building.md).
 
 Ounce2NX runs Switch 2 games natively on a Switch 1, from your own game
 dumps. Each game gets its own installable NSP.
