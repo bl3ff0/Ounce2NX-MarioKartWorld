@@ -5,9 +5,8 @@ files are in this repository: you need your own dump.
 
 ## Tested so far
 
-On a Switch OLED (4 GB), overclocked: CPU 2295 MHz, GPU 1267 MHz, RAM
-2133 MHz. Settings: 1280x720 output, 30 fps limit, texture size 128.
-26 December 2026.
+On a Switch OLED (4 GB), [overclocked](mario-kart-world-hardware.md): CPU
+2295 MHz, GPU 1267 MHz, RAM 2133 MHz. 26 December 2026.
 
 | What | Result |
 |---|---|
@@ -16,9 +15,12 @@ On a Switch OLED (4 GB), overclocked: CPU 2295 MHz, GPU 1267 MHz, RAM
 | Animations before and after a race | complete, no missing scenery (one track, with a limit of 1280) |
 | Long session (about 47,000 frames) | **23 to 28 fps and a visibly worse picture; 30-70 MiB of memory free** |
 
-![The animation before a race](images/mkw-race-intro.jpg)
+The pre-release title itself was driven in free roam for about 40 seconds, at
+30 fps; the rest was measured on an earlier build of the same runtime.
 
-![Free roam](images/mkw-free-roam.jpg)
+| | |
+|:---:|:---:|
+| ![A race](images/mario-kart-world/race.jpg) | ![The desert](images/mario-kart-world/desert.jpg) |
 
 ## Known problems
 
@@ -37,10 +39,5 @@ Overclocking is at your own risk.
 
 ## Credits
 
-[traumzip/Ounce2NX](https://github.com/traumzip/Ounce2NX) and its
-contributors, [kbdfh98uv/Ounce2NX-MKW](https://github.com/kbdfh98uv/Ounce2NX-MKW),
-[arthur-moebios/Ounce2NX](https://github.com/arthur-moebios/Ounce2NX) (the
-memory limit) and [ad3333m/Ounce2NX](https://github.com/ad3333m/Ounce2NX)
-(the Mario Kart World branch this started from). The full list for the
-game's profile is in
-[its README](../games/mario-kart-world/README.md).
+kbdfh98uv, RalphElMurr, arthur-moebios, ad3333m, traumzip and many others: the
+full list, with what each one did, is in the [README](../README.md#credits).

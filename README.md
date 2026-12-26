@@ -1,20 +1,70 @@
-# Ounce2NX
+<p align="center">
+  <img src="docs/images/mario-kart-world/banner.svg" alt="Ounce2NX: Mario Kart World on a Switch 1" width="100%">
+</p>
 
-> **This repository is about Mario Kart World 1.0.0 on a Switch 1, and it is
-> not finished.** It runs, but long sessions still slow down to 20-25 fps and
-> the music stutters while a race loads. What is tested and what is not:
-> [docs/mario-kart-world.md](docs/mario-kart-world.md).
->
-> It is based on [traumzip/Ounce2NX](https://github.com/traumzip/Ounce2NX). For
-> Splatoon Raiders see
-> [bl3ff0/Ounce2NX-Splatoon-Raiders](https://github.com/bl3ff0/Ounce2NX-Splatoon-Raiders); for the other games,
-> use the original project. There is a [pre-release](https://github.com/bl3ff0/Ounce2NX-MarioKartWorld/releases) with the title only; the rest you [build](docs/building.md).
+<p align="center">
+  <a href="https://github.com/bl3ff0/Ounce2NX-MarioKartWorld/releases"><img src="https://img.shields.io/github/v/release/bl3ff0/Ounce2NX-MarioKartWorld?include_prereleases&label=pre-release&color=e8242c" alt="Latest pre-release"></a>
+  <a href="https://github.com/bl3ff0/Ounce2NX-MarioKartWorld/releases"><img src="https://img.shields.io/github/downloads/bl3ff0/Ounce2NX-MarioKartWorld/total?color=e8242c" alt="Downloads"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-e8242c" alt="MIT license"></a>
+  <a href="https://github.com/traumzip/Ounce2NX"><img src="https://img.shields.io/badge/based%20on-traumzip%2FOunce2NX-444" alt="Based on traumzip/Ounce2NX"></a>
+</p>
+
+<p align="center">
+  <b><a href="https://github.com/bl3ff0/Ounce2NX-MarioKartWorld/releases">Pre-release</a></b> ·
+  <a href="docs/mario-kart-world.md">How it runs</a> ·
+  <a href="docs/mario-kart-world-hardware.md">Hardware and overclock</a> ·
+  <a href="#getting-started">Getting started</a> ·
+  <a href="#credits">Credits</a>
+</p>
 
 Ounce2NX runs Switch 2 games natively on a Switch 1, from your own game
-dumps. Each game gets its own installable NSP.
+dumps. Each game gets its own installable NSP. The game's code runs directly on
+the Switch 1; Ounce2NX fills in what the Switch 1 is missing and converts the
+game's shaders for its GPU.
 
-The game's code runs directly on the Switch 1. Ounce2NX fills in what the
-Switch 1 is missing and converts the game's shaders for its GPU.
+> [!NOTE]
+> **This is an unofficial version** of
+> [traumzip/Ounce2NX](https://github.com/traumzip/Ounce2NX), for **Mario Kart
+> World** 1.0.0. It is not finished. Report problems with Mario Kart World
+> [here](https://github.com/bl3ff0/Ounce2NX-MarioKartWorld/issues), not there. For Splatoon Raiders see
+> [Ounce2NX-Splatoon-Raiders](https://github.com/bl3ff0/Ounce2NX-Splatoon-Raiders);
+> for the other games, use the original project.
+
+## Mario Kart World
+
+| | |
+|:---:|:---:|
+| ![A race with 24 karts](docs/images/mario-kart-world/race.jpg) | ![The city before a race](docs/images/mario-kart-world/city.jpg) |
+| A race with 24 karts | The city, in the animation before a race |
+| ![Open sea in free roam](docs/images/mario-kart-world/sea.jpg) | ![Lava in free roam](docs/images/mario-kart-world/volcano.jpg) |
+| Free roam: the sea | Free roam: the volcano |
+| ![The desert in free roam](docs/images/mario-kart-world/desert.jpg) | ![The results after a race](docs/images/mario-kart-world/results.jpg) |
+| Free roam: the desert | The results after a race |
+
+*Taken on the console. The number in the corner is the frame rate.*
+
+| | |
+|---|---|
+| **Frame rate** | 28 to 30 in the first minutes of free roam, with short drops to 22-27 when a new area loads; 28.5 to 29.8 in a race with 24 karts |
+| **Long sessions** | **20 to 28, and a visibly worse picture** |
+| **Picture** | 1280x720 output |
+| **Game version** | 1.0.0, from your own dump |
+| **Tested on** | one Switch OLED with 4 GB of RAM, [overclocked](docs/mario-kart-world-hardware.md) |
+| **Not tested** | stock clocks, the first Switch (Erista), a docked console, 100cc and 150cc, a whole cup, most tracks, update 1.8.0 on this console |
+
+> [!IMPORTANT]
+> These results need overclocking: CPU 2295 MHz, GPU 1267 MHz, RAM 2133 MHz.
+> The settings and the risks are in
+> [Hardware and overclock](docs/mario-kart-world-hardware.md). What does not
+> work yet: [known problems](docs/mario-kart-world.md#known-problems).
+
+## What is next
+
+1. Find what else fills the memory in long sessions
+2. Fix the music that stutters while a race loads
+3. Fix the flat pink dots on grass
+4. Hold 30 frames per second in every race
+5. Then a better picture
 
 ## Games (work in progress)
 
@@ -23,8 +73,8 @@ Switch 1 is missing and converts the game's shaders for its GPU.
 - Fast Fusion
 - Donkey Kong Bananza (experimental)
 - Mewgenics
-- Mario Kart World (experimental, needs overclocking; the subject of this repository)
-- Splatoon Raiders (experimental, needs overclocking)
+- **Mario Kart World** (needs overclocking; the subject of this repository)
+- Splatoon Raiders (needs overclocking)
 
 To hide experimental games in the desktop app, turn off **Settings** >
 **Show experimental games**.
@@ -46,41 +96,19 @@ To hide experimental games in the desktop app, turn off **Settings** >
 
 ## Getting started
 
-1. Download the desktop app from [Releases](../../releases) and start it:
+The [pre-release](../../releases) holds the title of the runtime only and its
+`game.ini`. **It does not start the game alone**: the game's files and the
+shader pack come from your own dump, and there are no desktop programs in it.
 
-   | System | File |
-   |---|---|
-   | Linux | `Ounce2NX-x86_64.AppImage` |
-   | Windows 10 and 11 | `Ounce2NX-windows-x86_64.zip` |
-   | macOS 12 or newer, Apple silicon (beta) | `Ounce2NX-macos-arm64-beta.zip` |
-
-   Windows and macOS warn before the first start:
-   [what to click](docs/gui.md#start-the-app).
-2. In **Setup**, choose your console keys.
-3. In **Console**, choose how to reach the console and test it. Then press
-   **Copy** beside **Settings app**. It puts the **Ounce2NX** app on the console.
-   By hand: put `Ounce2NX.nro` from [Releases](../../releases) into
-   `/switch/ounce2nx/` on the SD card.
-4. In **Games**, open your game and follow its steps.
-5. For the last step, open **Ounce2NX** in the console's homebrew menu, then
-   **System**, **Install a title**. The desktop app installs the title over USB
-   or the network. Then start the game from the home screen.
-
-To change a game's settings, open the **Ounce2NX** app in the homebrew menu,
-or press + or − on the game's start screen.
-
-### Other NSP installers
-
-Awoo, DBI and other installers can install the title too. The full title's
-`.nsp` is all they need.
-
-- If an older version is installed, remove it with **Delete Software** first.
-  Other installers can leave its data behind, and you lose that space. Your
-  saves stay. **Install a title** in the **Ounce2NX** app removes the old
-  version itself.
-- An `Update.nsp` only works on top of the full title it was made from.
-
-More in [docs/gui.md](docs/gui.md#the-nsp-file).
+1. Build the tools from this repository: [docs/building.md](docs/building.md).
+2. Copy `games/local.ini.template` to `games/mario-kart-world/local.ini` and set
+   where your dump is.
+3. Make the shader pack and copy the game to the SD card:
+   [docs/usage.md](docs/usage.md).
+4. Install the title, from the pre-release or your own build. Put `game.ini` into
+   `/switch/ounce2nx/games/mario-kart-world/` on the SD card.
+5. Start the game from the home screen. Press + or − on its start screen to
+   change the settings.
 
 ## Building from source
 
@@ -103,6 +131,9 @@ in [docs/usage.md](docs/usage.md).
 - [docs/building.md](docs/building.md): building from source
 - [docs/profile.md](docs/profile.md): game profiles
 - [docs/faq.md](docs/faq.md): questions and answers
+- [docs/mario-kart-world.md](docs/mario-kart-world.md): Mario Kart World
+- [docs/mario-kart-world-hardware.md](docs/mario-kart-world-hardware.md): test
+  hardware and overclock
 - [docs/splatoon-raiders.md](docs/splatoon-raiders.md): Splatoon Raiders
 - [docs/licences.md](docs/licences.md): third-party licences
 
@@ -123,6 +154,55 @@ Switch is a trademark of Nintendo. Game names belong to their owners.
 
 ## Credits
 
+### Mario Kart World
+
+This profile stands on what others found and shared:
+
+- [**kbdfh98uv**](https://github.com/kbdfh98uv/Ounce2NX-MKW): the research and
+  patches for Mario Kart World, among them sparse textures, the offline camera,
+  the worker budget and the module IDs of 1.8.0
+- **RalphElMurr**: the notes and patches for 1.0.0, from about 120 runs on a
+  console (pull request 1 of kbdfh98uv's repository)
+- [**arthur-moebios**](https://github.com/arthur-moebios/Ounce2NX): the 1.0.0
+  profile this one began with, the six cores told to the game and the limit on
+  the game's memory
+- [**ad3333m**](https://github.com/ad3333m/Ounce2NX): the `mkw-v017` branch this
+  work began from, with sparse textures and tiled terrain on 0.1.7
+- the mkw-recomp project: the graphics device information of update 1.8.0
+
+### Ounce2NX
+
+- [**traumzip**](https://github.com/traumzip/Ounce2NX): the author of Ounce2NX.
+  The runtime, the apps, the tools and the other games' profiles are theirs
+- [P4rfa1t](https://github.com/P4rfa1t/Ounce2NX), Arthur Freitas and dzkkt:
+  contributions to Ounce2NX that this version carries too
+
+### This repository
+
+- [bl3ff0](https://github.com/bl3ff0): the repository, the console, the tests and
+  the gameplay
+- Claude (Anthropic): the later changes to the profile and the runtime, the
+  measurements and these pages, together with bl3ff0
+
+### Used for the tests
+
+- [Horizon OC](https://github.com/Horizon-OC/Horizon-OC) by Souldbminer,
+  Lightos_ and its contributors: the overclock
+- [Atmosphère](https://github.com/Atmosphere-NX/Atmosphere) and
+  [hekate](https://github.com/CTCaer/hekate) by CTCaer: what the console runs on
+- [Ultrahand Overlay](https://github.com/ppkantorski/Ultrahand-Overlay) by
+  ppkantorski,
+  [Status Monitor](https://github.com/masagrator/Status-Monitor-Overlay) and
+  [SaltyNX](https://github.com/masagrator/SaltyNX) by masagrator: overlays and
+  the frame rate on screen
+- [SysDVR](https://github.com/exelix11/SysDVR) by exelix11 and
+  [sys-autopilot](https://github.com/TooTallNate/sys-autopilot) by TooTallNate:
+  screen, remote control and logs during the tests
+- [DBI](https://github.com/rashevskyv/dbi): installing titles
+
+### What Ounce2NX is built with
+
+- limitlessNX contributors: the frame generation library
 - [devkitPro](https://devkitpro.org/), [libnx](https://github.com/switchbrew/libnx),
   deko3d and uam: toolchain, system library and graphics
 - [nxnative](https://github.com/seedds/nxnative): the video decoder
