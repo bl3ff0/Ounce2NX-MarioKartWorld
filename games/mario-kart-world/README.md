@@ -1,4 +1,8 @@
-# Mario Kart World (experimental, not playable yet)
+# Mario Kart World (experimental)
+
+What runs today, with measurements and known problems:
+[docs/mario-kart-world.md](../../docs/mario-kart-world.md). The status table below
+is older.
 
 A profile for **your own dump** of Mario Kart World: the base game 1.0.0
 (`versions/0`) or update 1.8.0 (`versions/917504`); the one in use is your

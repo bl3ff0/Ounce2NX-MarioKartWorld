@@ -1,13 +1,14 @@
 # Ounce2NX
 
-> **This is a fork** of [traumzip/Ounce2NX](https://github.com/traumzip/Ounce2NX),
-> based on its version 0.1.7 and the changes after it up to 24 December 2026.
-> It adds a profile for **Splatoon Raiders** and what the runtime needed for it.
-> How it runs, what is tested and what is not:
-> [docs/splatoon-raiders.md](docs/splatoon-raiders.md). For the other games, use
-> the original project. Please report problems with Splatoon Raiders here, not
-> there. This fork has no releases of its own, and those of the original project
-> do not run Splatoon Raiders: [build it](docs/building.md).
+> **This repository is about Mario Kart World 1.0.0 on a Switch 1, and it is
+> not finished.** It runs, but long sessions still slow down to 20-25 fps and
+> the music stutters while a race loads. What is tested and what is not:
+> [docs/mario-kart-world.md](docs/mario-kart-world.md).
+>
+> It is based on [traumzip/Ounce2NX](https://github.com/traumzip/Ounce2NX). For
+> Splatoon Raiders see
+> [bl3ff0/Ounce2NX](https://github.com/bl3ff0/Ounce2NX); for the other games,
+> use the original project. There are no releases: [build it](docs/building.md).
 
 Ounce2NX runs Switch 2 games natively on a Switch 1, from your own game
 dumps. Each game gets its own installable NSP.
@@ -22,7 +23,8 @@ Switch 1 is missing and converts the game's shaders for its GPU.
 - Fast Fusion
 - Donkey Kong Bananza (experimental)
 - Mewgenics
-- Splatoon Raiders (experimental, needs overclocking; only in this fork)
+- Mario Kart World (experimental, needs overclocking; the subject of this repository)
+- Splatoon Raiders (experimental, needs overclocking)
 
 To hide experimental games in the desktop app, turn off **Settings** >
 **Show experimental games**.
