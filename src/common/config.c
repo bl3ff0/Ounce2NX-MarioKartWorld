@@ -1385,7 +1385,7 @@ bool o2n_game_info_load(O2nGameInfo *gi, const char *path)
                 gi->mem_bad_line = lineno;
             }
         } else if (strcmp(key, "service_core") == 0) { /* o2n-local */
-            if (parse_u64(val, &u) && u <= 3) {
+            if (parse_u64(val, &u) && u <= 4) {
                 gi->service_core = (uint8_t)u;
             } else if (!gi->mem_bad_line) {
                 gi->mem_bad_line = lineno;

@@ -510,10 +510,11 @@ typedef struct {
        (GetInfo CoreMask). 6: the Switch 2's, folded onto the Switch 1's
        three; a game that keys its job workers by core needs all six. */
     uint8_t game_cores;
-    /* o2n-local: service_core = 0..3 (default 3): with fourth_core, the core
+    /* o2n-local: service_core = 0..4 (default 3): with fourth_core, the core
        the graphics service thread keeps to. On 3, where the system's services
        run too, it shares the core with what the game pins to its core 3; a
-       game that fills that core draws sooner with it elsewhere. */
+       game that fills that core draws sooner with it elsewhere. 4: any core
+       but the game's main thread's, with fast_cores (without it: core 0). */
     uint8_t service_core;
     /* lazy_alias = on | off (default on): the lazy heap as code-memory
        aliases (o2n/heapalias.h). */

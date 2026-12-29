@@ -32525,6 +32525,8 @@ static void fp_read(uint64_t r)
         if (__atomic_load_n(&g_o2n_main_tls, __ATOMIC_RELAXED)) {
             o2n_gate_spread(O2N_SPREAD_ANY);
         }
+    } else {
+        o2n_gate_spread(O2N_SPREAD_OFF); /* taken back live */
     }
 }
 

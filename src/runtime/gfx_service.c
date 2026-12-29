@@ -363,10 +363,19 @@ static void service_main(void *arg)
     (void)arg;
     uint32_t core = 3;
     for (;;) {
-        const uint32_t to = __atomic_load_n(&g_o2n_service_core, __ATOMIC_RELAXED);
-        if (to != core && to < 4 && g_o2n_gate.service3) {
+        uint32_t to = __atomic_load_n(&g_o2n_service_core, __ATOMIC_RELAXED);
+        if (to == 4 && !(g_o2n_gfx.fast & O2N_FAST_CORES)) {
+            to = 0; /* the workers are pinned: off their cores */
+        }
+        if (to != core && to <= 4 && g_o2n_gate.service3) {
             core = to;
-            svcSetThreadCoreMask(CUR_THREAD_HANDLE, (s32)core, 1u << core);
+            /* 4: wherever there is room, but not in the main thread's way. */
+            const u32 mask = core < 4 ? 1u << core
+                                      : (g_o2n_gate.core3 ? 0xfu : 7u) &
+                                            ~(1u << g_o2n_gate.main_core);
+            const s32 ideal = core < 4 ? (s32)core : 31 - __builtin_clz(mask & 7u);
+            const Result rc = svcSetThreadCoreMask(CUR_THREAD_HANDLE, ideal, mask);
+            O2N_INFO("gfx: service thread on cores 0x%x (0x%x)", mask, rc);
         }
         __atomic_store_n(&g_o2n_svc_beat, g_o2n_svc_beat + 1u, __ATOMIC_RELAXED);
         /* The idle wake: the stall banner, or the module dump's screen. */

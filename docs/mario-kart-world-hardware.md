@@ -41,7 +41,7 @@ Section of `/config/horizon-oc/config.ini`. In the menu the GPU step is called
 between frames.
 
 ```ini
-[0100CA8FB63F0000]
+[title ID of Mario Kart World: title_id in games/mario-kart-world/profile.ini, without 0x]
 handheld_cpu=1963
 handheld_gpu=1268
 handheld_mem=2133

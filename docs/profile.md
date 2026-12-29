@@ -104,7 +104,7 @@ sets them; `games/splatoon-raiders` uses them:
 | `gpu_late_textures = on \| off` | a small texture gets its GPU memory at its first use, or when nothing else is to do, instead of when the game makes it |
 | `zram_own_cold = on \| off` | with `zram_idle_pools`, memory outside the pools that has not changed for a minute or more is kept compressed until a thread touches it |
 | `zram_card_mib = <0..1024>` | compressed copies nothing has asked for go on to a file of this size in the game's folder on the SD card (default `0`, none) |
-| `service_core = <0..3>` | with the fourth core on, the core Ounce2NX's graphics thread keeps to (default `3`); another one helps a game that fills its own core 3 |
+| `service_core = <0..4>` | with the fourth core on, the core Ounce2NX's graphics thread keeps to (default `3`); another one helps a game that fills its own core 3; `4` is any core but the one of the game's main thread, with the option `fast_cores` (core 0 without it) |
 | `zram_card_below_mib = <64..512>` | copies go to that file while less than this is free (default `512`); memory that does not get smaller (`zram_card_raw`) below five eighths of it |
 | `zram_card_play_mib = <32..512>` | the same limit while the game presents at least 20 frames a second: writes to the SD card hold up what the game reads from it (default `512`) |
 | `zram_card_gpu_last = on \| off` | the memory of the GPU goes to that file only while less than 80 MiB is free: a frame that needs it again waits for the SD card (default `off`) |

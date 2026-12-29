@@ -12,6 +12,9 @@ What each release fixes, adds, improves or removes.
 - Mario Kart World: Fewer GPU stops and Faster shader code, two of those
   speed-ups, about 17% less GPU time with the same picture; sharper textures;
   the scene is drawn at up to 1280x720 instead of 832x464. Played on a console.
+- Mario Kart World: **Share the work between cores** (`fast_cores`,
+  `service_core = 4`). A race with 24 karts holds 30 frames per second (25 to 30
+  before); at 1020 MHz free roam runs about 23% faster. One track tried.
 - `tools/shaders/fast/choose.py`: makes the list of faster shaders for any game.
 - `gpu_time_seen_pct`: a game that steers its resolution for 60 frames a second
   keeps it higher at 30.

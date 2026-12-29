@@ -29,12 +29,19 @@ The code in this repository, with the speed-ups of
 | GPU waits a frame in one scene (`fast_lists`) | 83 | 17 |
 | Size the 3D scene is drawn at in a race | 832x464 | 832x464 to 1280x720 (`gpu_time_seen_pct`) |
 | Textures | at most 128 pixels, 256 with smaller levels | 256, read sharper |
-| Race with 24 karts, Mario Bros. Circuit, 50cc | 27.7 fps on average | 27.2 fps on average, 24 to 30 |
+| Race with 24 karts, Mario Bros. Circuit, 50cc, almost to the end | 25 to 30 fps | **29.8 to 30.1 fps** in every stretch of 300 frames (`fast_cores`) |
+| The same race at CPU 1785, GPU 921, RAM 1600 MHz (no overclock) | not measured | 27.6 fps on average, 25.6 to 29.9 |
+| Standing still in free roam at CPU 1020, GPU 768, RAM 1600 MHz, the same scene in turns | 18.2 fps | 22.5 fps (`fast_cores`) |
 | Standing still in free roam at CPU 1785, GPU 921, RAM 1600 MHz | 27.3 fps | 29.7 fps (another place, and before the larger scene) |
 
-What holds the frame rate back now is the CPU: in the city it stays near 25 fps
-even at 2295 MHz, with GPU time to spare. At the console's normal 1020 MHz it
-is about 21 to 23 fps, also when standing still.
+`fast_cores` shares the work between the cores. The game's main thread waited 7 to
+15 ms a frame for its core, held by one of its workers and by Ounce2NX's graphics
+thread, while two other cores had nothing to do. Now it waits less than 1 ms. The
+part for the game's threads is RalphElMurr's (in `fast_ahead` for Donkey Kong
+Bananza); the graphics thread on any free core is new here (`service_core = 4`).
+
+The CPU still sets the limit at the console's normal 1020 MHz. The city, which
+stayed near 25 fps before, has not been measured again.
 
 The faster shaders come from your own dump: the shader step also makes
 `shaders.fast.pack`. `tools/shaders/fast/choose.py` makes the list it needs, for

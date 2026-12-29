@@ -2202,6 +2202,7 @@ int o2n_boot(const O2nConfig *cfg, const O2nGameInfo *gi, const char *game,
             {"fast_code", O2N_FAST_CODE},
             {"fast_lists", O2N_FAST_LISTS | O2N_FAST_FLOW | O2N_FAST_CLEARS},
             {"fast_ahead", O2N_FAST_AHEAD | O2N_FAST_CORES},
+            {"fast_cores", O2N_FAST_CORES}, /* o2n-local: without fast_ahead */
         };
         for (uint32_t i = 0; i < O2N_ARRAY_SIZE(k_fast); i++) {
             if (strcmp(gi->option[k].name, k_fast[i].name) == 0) {

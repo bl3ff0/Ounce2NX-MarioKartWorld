@@ -50,7 +50,7 @@ enum {
     O2N_FAST_AHEAD = 64,  /* fast_ahead: gpu_frame_ahead */
     O2N_FAST_LISTS = 128, /* fast_lists: fewer early command lists */
     O2N_FAST_FLOW = 256,  /* fast_lists: the GPU reads on past draws whose counts lie in memory */
-    O2N_FAST_CORES = 512, /* fast_ahead: the game's workers away from the drawing thread's core */
+    O2N_FAST_CORES = 512, /* fast_ahead, fast_cores: the game's workers on any idle core */
     O2N_FAST_QUARTER = 1024, /* fast_half: whole or half the pixels, as the load allows
                                 (o2n/detail.h) */
     O2N_FAST_CODE = 2048, /* fast_code: the shaders as built by the reordering compiler */
