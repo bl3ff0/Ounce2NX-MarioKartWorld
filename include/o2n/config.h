@@ -632,6 +632,10 @@ typedef struct {
        level limits) read sharper; scene_aniso (1..16, default 0: the game's
        own): the least anisotropic filtering they get. */
     uint32_t scene_lod_sharper, scene_aniso;
+    /* o2n-local: gpu_time_seen_pct (25..100, default 100): the GPU times the
+       game reads are this many hundredths of the real ones. For a game that
+       steers its own resolution for 60 frames a second and is run at 30. */
+    uint32_t gpu_time_seen_pct;
     /* reclaim_urgent_below_mib (0..1024, default 0): under this free, a
        reclaim pass no thread waits for runs in the urgent form; 0: only a
        pass for a thread waiting for memory or a failed map does

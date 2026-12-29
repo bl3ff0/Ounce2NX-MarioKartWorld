@@ -1230,6 +1230,7 @@ bool o2n_game_info_load(O2nGameInfo *gi, const char *path)
     gi->scene_taa = false;
     gi->texture_extra_mib = -1;
     gi->scene_lod_sharper = gi->scene_aniso = 0;
+    gi->gpu_time_seen_pct = 100;
     gi->reclaim_urgent_below_mib = 0;
     gi->memory_wait_wake = false;
     gi->gs_fold = O2N_GS_FOLD_ON;
@@ -1542,6 +1543,12 @@ bool o2n_game_info_load(O2nGameInfo *gi, const char *path)
         } else if (strcmp(key, "scene_lod_sharper") == 0) {
             if (parse_u64(val, &u) && u <= 200) {
                 gi->scene_lod_sharper = (uint32_t)u;
+            } else if (!gi->mem_bad_line) {
+                gi->mem_bad_line = lineno;
+            }
+        } else if (strcmp(key, "gpu_time_seen_pct") == 0) {
+            if (parse_u64(val, &u) && u >= 25 && u <= 100) {
+                gi->gpu_time_seen_pct = (uint32_t)u;
             } else if (!gi->mem_bad_line) {
                 gi->mem_bad_line = lineno;
             }

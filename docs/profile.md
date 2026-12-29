@@ -114,6 +114,7 @@ sets them; `games/splatoon-raiders` uses them:
 | `menu_memory = <offset> <size>` | this part of the lazy heap lies in memory the console keeps for its menus; GPU or audio memory only, whole pages |
 | `texture_extra_mib = off \| <0..256>` | with `texture_size = 256`, sharper textures: `0` only the levels that would give no memory back, more: also up to this many MiB |
 | `scene_lod_sharper = <0..200>`, `scene_aniso = <1..16>` | the game's material textures read sharper by this many hundredths of a level, and with at least this much anisotropic filtering |
+| `gpu_time_seen_pct = <25..100>` | the GPU times the game reads are this many hundredths of the real ones (default `100`): a game that steers its own resolution for 60 frames a second keeps it higher at 30 |
 | `scene_taa = on \| off` | anti-aliasing over time for a scene drawn smaller than the picture: each frame is drawn a part of a texel aside and gathered at the picture's size |
 | `dyn_ctl = <offset in main>` | where the game keeps the address of the pointer to its resolution controller: the runtime then decides the scene's size, in steps, from the GPU's time. The profile's patches make the game take it |
 

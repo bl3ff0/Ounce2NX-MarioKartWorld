@@ -3485,6 +3485,7 @@ int o2n_boot(const O2nConfig *cfg, const O2nGameInfo *gi, const char *game,
                  "at most that many MiB of larger ones", (int)gi->texture_extra_mib);
     }
     o2n_nvn_set_scene_sharp(gi->scene_lod_sharper, gi->scene_aniso);
+    g_o2n_ts_pct = gi->gpu_time_seen_pct;
     if (gi->reclaim_below_mib) {
         O2N_INFO("memory: taken back and compressed only below %u MiB free (reclaim_below_mib)",
                  gi->reclaim_below_mib);

@@ -445,6 +445,8 @@ void o2n_nvn_set_dyn_ctl(uint64_t addr);
 void o2n_nvn_set_scene_taa(bool on);
 /* o2n-local: texture_extra_mib (-1: off). */
 void o2n_nvn_set_texture_extra(int32_t mib);
+/* o2n-local: gpu_time_seen_pct (o2n/config.h). Boot. */
+extern uint32_t g_o2n_ts_pct;
 /* o2n-local: scene_lod_sharper and scene_aniso (o2n/config.h). Boot. */
 void o2n_nvn_set_scene_sharp(uint32_t sharper, uint32_t aniso);
 
