@@ -9,6 +9,13 @@ What each release fixes, adds, improves or removes.
   RalphElMurr ([what they do](docs/bananza-speedups.md)). They need the shader
   step once more. **Merged, not played on a console with this fork yet.**
 
+- Mario Kart World: Fewer GPU stops and Faster shader code, two of those
+  speed-ups, about 17% less GPU time with the same picture; sharper textures;
+  the scene is drawn at up to 1280x720 instead of 832x464. Played on a console.
+- `tools/shaders/fast/choose.py`: makes the list of faster shaders for any game.
+- `gpu_time_seen_pct`: a game that steers its resolution for 60 frames a second
+  keeps it higher at 30.
+
 Based on 0.1.7 and the changes after it up to 24 December 2026.
 
 ### Added

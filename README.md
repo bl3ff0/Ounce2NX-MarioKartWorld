@@ -45,12 +45,17 @@ game's shaders for its GPU.
 
 | | |
 |---|---|
-| **Frame rate** | 28 to 30 in the first minutes of free roam, with short drops to 22-27 when a new area loads; 28.5 to 29.8 in a race with 24 karts |
-| **Long sessions** | **20 to 28, and a visibly worse picture** |
-| **Picture** | 1280x720 output |
+| **Frame rate** | 30 most of the time in ten minutes of free roam, about 25 in the city; 24 to 30, 27 on average, in a race with 24 karts |
+| **Long sessions** | **20 to 28 and a visibly worse picture** in the pre-release; not played again for that long since |
+| **Picture** | 1280x720 output, the scene 832x464 to 1280x720 as the GPU has time. The pre-release stayed at the smallest size |
 | **Game version** | 1.0.0, from your own dump |
 | **Tested on** | one Switch OLED with 4 GB of RAM, [overclocked](docs/mario-kart-world-hardware.md) |
 | **Not tested** | stock clocks, the first Switch (Erista), a docked console, 100cc and 150cc, a whole cup, most tracks, update 1.8.0 on this console |
+
+> [!NOTE]
+> The figures above are for the code in this repository, 29 December 2026. The
+> pre-release is older: it has none of the faster shaders, sharper textures and
+> larger scene.
 
 > [!IMPORTANT]
 > These results need overclocking: CPU 2295 MHz, GPU 1267 MHz, RAM 2133 MHz.
@@ -63,8 +68,8 @@ game's shaders for its GPU.
 1. Find what else fills the memory in long sessions
 2. Fix the music that stutters while a race loads
 3. Fix the flat pink dots on grass
-4. Hold 30 frames per second in every race
-5. Then a better picture
+4. Hold 30 frames per second in every race: less work for the CPU
+5. Get there with less overclocking
 
 ## Games (work in progress)
 

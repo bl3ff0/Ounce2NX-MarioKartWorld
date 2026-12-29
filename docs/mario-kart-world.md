@@ -18,6 +18,28 @@ On a Switch OLED (4 GB), [overclocked](mario-kart-world-hardware.md): CPU
 The pre-release title itself was driven in free roam for about 40 seconds, at
 30 fps; the rest was measured on an earlier build of the same runtime.
 
+### After the pre-release, 29 December 2026
+
+The code in this repository, with the speed-ups of
+[Ounce2NX-Boost](https://github.com/RalphElMurr/Ounce2NX-Boost) by RalphElMurr:
+
+| What | Before | Now |
+|---|---|---|
+| GPU time of one scene, its shaders in a better order (`fast_code`) | 24.0 ms | 19.8 ms, the same picture |
+| GPU waits a frame in one scene (`fast_lists`) | 83 | 17 |
+| Size the 3D scene is drawn at in a race | 832x464 | 832x464 to 1280x720 (`gpu_time_seen_pct`) |
+| Textures | at most 128 pixels, 256 with smaller levels | 256, read sharper |
+| Race with 24 karts, Mario Bros. Circuit, 50cc | 27.7 fps on average | 27.2 fps on average, 24 to 30 |
+| Standing still in free roam at CPU 1785, GPU 921, RAM 1600 MHz | 27.3 fps | 29.7 fps (another place, and before the larger scene) |
+
+What holds the frame rate back now is the CPU: in the city it stays near 25 fps
+even at 2295 MHz, with GPU time to spare. At the console's normal 1020 MHz it
+is about 21 to 23 fps, also when standing still.
+
+The faster shaders come from your own dump: the shader step also makes
+`shaders.fast.pack`. `tools/shaders/fast/choose.py` makes the list it needs, for
+any game.
+
 | | |
 |:---:|:---:|
 | ![A race](images/mario-kart-world/race.jpg) | ![The desert](images/mario-kart-world/desert.jpg) |
