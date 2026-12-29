@@ -26,7 +26,7 @@ the new file, as the game will read it, must hold as many video and audio
 packets as the original and the same duration.
 
   o2n_movies.py [--nro NRO] [--max 1280x720] [--fps 30] [--max-rate 4]
-                [--crf 30] [--remote HOST]
+                [--repeat] [--crf 30] [--remote HOST]
                 [--hwdec vaapi] [--only PATH]... [--list] [--check PACK] ROMFS WORK
 
 --check PACK says whether an existing pack holds every movie the options
@@ -441,6 +441,8 @@ def ffmpeg_args(a, info, keys, src, dst):
     vf = "scale=%d:%d:flags=lanczos,format=yuv420p" % (w, h)
     if a.fps and rate(v.get("r_frame_rate")) > a.fps + 0.01:
         vf = "fps=%d," % a.fps + vf
+        if a.repeat:
+            vf += ",fps=%s" % v["r_frame_rate"]
     kbps = cap_kbps(a, v)
     cmd = ["ffmpeg", "-hide_banner", "-nostdin", "-y", "-loglevel", "error"]
     if a.hwdec == "vaapi":
@@ -468,6 +470,7 @@ def encode_opts(a, m, src):
     """What an encode of src is made with: an earlier one is kept when its
     dst + .json holds the same."""
     return {"max": list(a.max), "crf": a.crf, "speed": a.speed, "fps": a.fps,
+            **({"repeat": True} if a.repeat else {}),
             "max_rate": cap_kbps(a, m.info["video"]) / 1000, "src": os.path.getsize(src)}
 
 
@@ -609,6 +612,10 @@ def main():
     ap.add_argument("--fps", type=int, default=0,
                     help="highest frame rate: faster movies are re-encoded too, with this "
                          "many frames a second (default: kept)")
+    ap.add_argument("--repeat", action="store_true",
+                    help="with --fps: each picture is repeated so that the movie keeps the "
+                         "original's frame rate, for a game that counts its frames (a repeated "
+                         "picture costs little to decode)")
     ap.add_argument("--max-rate", type=float, default=None,
                     help="video bitrate cap in Mbit/s (constrained quality); 0: none; default: "
                          "4 for 1280x720 at 30 fps, scaled with the new video's pixels and its "
@@ -714,7 +721,7 @@ def main():
         return 1
     ranges = []
     for m in big:
-        r = build_range(a.romfs, m, *paths[m.id], a.work, a.fps)
+        r = build_range(a.romfs, m, *paths[m.id], a.work, 0 if a.repeat else a.fps)
         v = r["info"]["video"]
         print("  %-60s -> %dx%d %s, %.1f MiB (was %.1f), checked" % (
             m.path, v["width"], v["height"], v.get("r_frame_rate"), r["new"] / 2**20,

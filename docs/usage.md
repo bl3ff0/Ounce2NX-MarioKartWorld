@@ -131,6 +131,9 @@ python3 -I tools/host/o2n_movies.py [--max 960x540] [--fps 30] \
     <dump>/updates/<version>/romfs <work dir>     # writes <work dir>/movies.pack
 ```
 
+With `--fps`, `--repeat` keeps the original's frame rate by repeating pictures,
+for a game that counts them.
+
 For a game that loads code at run time, fetch its modules first (as for the
 shader pack). Then set `movie_pack = <work dir>/movies.pack` in
 `local.ini`.

@@ -66,10 +66,9 @@ game's shaders for its GPU.
 ## What is next
 
 1. Find what else fills the memory in long sessions
-2. Fix the music that stutters while a race loads
-3. Bring back what the game draws with mesh shaders: rain on the ground, the full grass
-4. Check that every track and the city hold 30 frames per second
-5. Get there with less overclocking
+2. Bring back what the game draws with mesh shaders: rain on the ground, the full grass
+3. Check that every track and the city hold 30 frames per second
+4. Get there with less overclocking
 
 ## Games (work in progress)
 

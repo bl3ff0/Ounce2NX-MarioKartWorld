@@ -58,13 +58,39 @@ their own size asks for now (`nvn_tile_h` in `src/runtime/nvn.c`).
 
 ![The meadow of Moo Moo Meadows](images/mario-kart-world/meadow.jpg)
 
+## The movies
+
+The introduction of a Grand Prix is a VP9 movie of 2560x1440 at 60 pictures a
+second, and its music waits for the pictures. Two things held it back:
+
+- Decoding took 47 ms a picture where 16.7 are allowed.
+- The game's movie player moves on by a sixtieth of a second a frame and by one
+  picture at most, so at 30 frames a second the movie ran at half speed.
+  `versions/0/patches/50-movie-step.ini` makes it two.
+
+The first one needs a pack made on your computer from your own dump:
+
+```bash
+python3 -I tools/host/o2n_movies.py --fps 30 --repeat --crf 20 --max-rate 8 \
+    <dump>/romfs <work dir>
+```
+
+Copy `<work dir>/movies.pack` to `/switch/ounce2nx/games/mario-kart-world/`. The
+movies are 1280x720 then, with 30 different pictures a second, as many as the
+game shows here. It works with the RomFS served as one image too.
+
+Measured in the Mushroom Cup introduction: 12.5 ms a picture, the movie at its
+real speed, and the music played for 11 seconds with one gap of 17 ms; before,
+it stopped for about 1.1 seconds out of every 1.7. The other cups' movies are
+made the same way but were not watched.
+
 ## Known problems
 
 - **Long sessions slow down.** The memory the game maps itself is now limited:
   it grew from 0.3 to 2 GB before, and stays near 0.9 GB. Something else still
   grows, and it has not been found yet.
-- **Music stutters from the loading screen to the start of a race.** The game
-  decodes too little audio in that time. The cause is not known yet.
+- **Without a movie pack the Grand Prix introduction is slow and its music
+  stutters.** See [The movies](#the-movies).
 - **The grass near the camera is a stand-in.** The game draws it with mesh
   shaders, which the Switch 1 does not have; before, only its pink flowers were
   left, on bare ground. Now the simpler tufts the game uses further away start at

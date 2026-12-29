@@ -699,7 +699,8 @@ static bool pack_check(const char *pack, const Walk *w, const uint64_t *bases,
    makes the dump list it; FAT32 holds files below 4 GiB). Served byte for
    byte, with no file table in the runtime heap: for a game whose table does
    not fit there (Mario Kart World: 205781 files, some 50 MiB of table next to
-   the graphics' 40 of the 80). romfs_hide and movies.pack do not apply to it.
+   the graphics' 40 of the 80). romfs_hide does not apply to it; movies.pack
+   does (image_overlay_start).
    From the oot-support branch (PR #8). */
 #define IMAGE_SUFFIX ".o2n-image"
 static FsFile g_image_files[O2N_ROMFS_PART_MAX];
@@ -716,6 +717,33 @@ static uint32_t g_image_err_logged;
 #define IMAGE_HEAD_MAX 0x200u
 static uint8_t g_image_head[IMAGE_HEAD_MAX];
 static uint32_t g_image_nhead;
+
+/* movies.pack over the image: ranges of the image itself, sorted, set before
+   the game starts. */
+typedef struct {
+    uint64_t at, length, data; /* in the image; in the pack */
+} ImageRange;
+static ImageRange *g_image_ovl;
+static uint32_t g_image_novl;
+static O2nRomfsHandle g_image_pack;
+
+/* The pack's range at off, or how far the image's own bytes go (*left). */
+static const ImageRange *image_range(uint64_t off, uint64_t *left)
+{
+    *left = UINT64_MAX;
+    for (uint32_t i = 0; i < g_image_novl; i++) {
+        const ImageRange *r = &g_image_ovl[i];
+        if (off < r->at) {
+            *left = r->at - off;
+            return NULL;
+        }
+        if (off - r->at < r->length) {
+            *left = r->length - (off - r->at);
+            return r;
+        }
+    }
+    return NULL;
+}
 
 static uint32_t image_read(void *ctx, uint64_t off, uint64_t addr, uint64_t size)
 {
@@ -734,16 +762,24 @@ static uint32_t image_read(void *ctx, uint64_t off, uint64_t addr, uint64_t size
     }
     while (done < size) {
         uint32_t k;
-        uint64_t in, left, got = 0;
+        uint64_t in, left, span, got = 0;
         if (!o2n_romfs_part_at(g_image_sizes, g_image_nparts, off + done, &k, &in, &left)) {
             return O2N_FS_RC_OUT_OF_RANGE;
         }
+        const ImageRange *r = image_range(off + done, &span);
+        if (r) {
+            in = r->data + (off + done - r->at);
+            left = span;
+        } else if (span < left) {
+            left = span;
+        }
         uint64_t n = size - done < left ? size - done : left;
-        uint32_t rc = o2n_romfs_file_read(&g_image_parts[k], in, addr + done, n, &got);
+        uint32_t rc = o2n_romfs_file_read(r ? &g_image_pack : &g_image_parts[k], in, addr + done,
+                                          n, &got);
         if (rc || got == 0) {
             if (__atomic_fetch_add(&g_image_err_logged, 1, __ATOMIC_RELAXED) < 8) {
-                O2N_ERR("romfs image: IFile Read of part %u at 0x%lx (0x%lx bytes): 0x%x, %lu read",
-                        k, (unsigned long)in, (unsigned long)n, rc, (unsigned long)got);
+                O2N_ERR("romfs image: IFile Read of %s %u at 0x%lx (0x%lx bytes): 0x%x, %lu read",
+                        r ? O2N_ROVL_NAME ", part" : "part", k, (unsigned long)in, (unsigned long)n, rc, (unsigned long)got);
             }
             return rc ? rc : O2N_FS_RC_OUT_OF_RANGE;
         }
@@ -1277,8 +1313,143 @@ static bool overlay_table_title(const char *path, const O2nRomfsHandle *h, uint8
     return same;
 }
 
+/* --- movies.pack over a RomFS served as one image --- */
+
+#define ROMFS_NONE 0xFFFFFFFFu
+
+/* Entry of name[len] in the folder at parent, through the image's hash table
+   (header words at 8 * t: its offset and size, then the entries'). */
+static bool image_entry(const uint64_t *hdr, bool file, uint32_t parent, const char *name,
+                        size_t len, uint8_t *ent, uint32_t *at)
+{
+    const uint64_t *t = &hdr[file ? 5 : 1];
+    const uint32_t fixed = file ? 0x20 : 0x18;
+    const uint32_t buckets = (uint32_t)(t[1] / 4);
+    if (!buckets || len >= O2N_ROVL_PATH) {
+        return false;
+    }
+    uint32_t h = parent ^ 123456789u;
+    for (size_t i = 0; i < len; i++) {
+        h = ((h >> 5) | (h << 27)) ^ (uint8_t)name[i];
+    }
+    uint32_t e = ROMFS_NONE;
+    if (image_read(NULL, t[0] + 4ull * (h % buckets), (uint64_t)(uintptr_t)&e, 4)) {
+        return false;
+    }
+    for (uint32_t steps = 0; e != ROMFS_NONE && steps < 4096; steps++) {
+        if ((uint64_t)e + fixed + len > t[3] ||
+            image_read(NULL, t[2] + e, (uint64_t)(uintptr_t)ent, fixed + len)) {
+            return false;
+        }
+        if (o2n_rd32(ent) == parent && o2n_rd32(ent + fixed - 4) == len &&
+            memcmp(ent + fixed, name, len) == 0) {
+            *at = e;
+            return true;
+        }
+        e = o2n_rd32(ent + fixed - 8);
+    }
+    return false;
+}
+
+/* Where the file at path lies in the image. */
+static bool image_file(const char *path, uint64_t *at, uint64_t *size)
+{
+    uint64_t hdr[10];
+    uint8_t ent[0x20 + O2N_ROVL_PATH];
+    uint32_t dir = 0;
+    if (image_read(NULL, 0, (uint64_t)(uintptr_t)hdr, sizeof(hdr))) {
+        return false;
+    }
+    for (const char *end; (end = strchr(path, '/')) != NULL; path = end + 1) {
+        if (!image_entry(hdr, false, dir, path, (size_t)(end - path), ent, &dir)) {
+            return false;
+        }
+    }
+    uint32_t e;
+    if (!image_entry(hdr, true, dir, path, strlen(path), ent, &e)) {
+        return false;
+    }
+    *at = hdr[9] + o2n_rd64(ent + 8);
+    *size = o2n_rd64(ent + 0x10);
+    return true;
+}
+
+static void image_overlay_start(const char *path)
+{
+    const char *dev = "sdmc:";
+    FsFileSystem *sd = fsdevGetDeviceFileSystem("sdmc");
+    struct stat st;
+    if (!sd || strncmp(path, dev, strlen(dev)) != 0 || stat(path, &st) != 0) {
+        return; /* no pack: the game's own bytes */
+    }
+    s64 size = 0;
+    Result rc = fsFsOpenFile(sd, path + strlen(dev), FsOpenMode_Read, &g_ovl_file);
+    if (R_FAILED(rc)) {
+        O2N_ERR("romfs image: open %s: 0x%x; the game's own bytes are served", path, rc);
+        return;
+    }
+    rc = fsFileGetSize(&g_ovl_file, &size);
+    size_t tab = O2N_ROVL_HEADER + (size_t)O2N_ROVL_MAX * O2N_ROVL_ENTRY;
+    if ((uint64_t)size < tab) {
+        tab = (size_t)size;
+    }
+    uint8_t *buf = (uint8_t *)malloc(tab > O2N_ROVL_CHECK ? tab : O2N_ROVL_CHECK);
+    O2nRovlEntry *ents = (O2nRovlEntry *)calloc(O2N_ROVL_MAX, sizeof(O2nRovlEntry));
+    ImageRange *ranges = (ImageRange *)calloc(O2N_ROVL_MAX, sizeof(ImageRange));
+    char err[128] = "cannot read its entry table";
+    u64 got = 0;
+    int n = -1;
+    if (R_SUCCEEDED(rc) && buf && ents && ranges &&
+        R_SUCCEEDED(fsFileRead(&g_ovl_file, 0, buf, tab, FsReadOption_None, &got)) && got == tab) {
+        n = o2n_rovl_parse(buf, tab, (uint64_t)size, ents, O2N_ROVL_MAX, err, sizeof(err));
+    }
+    uint32_t kept = 0;
+    uint64_t bytes = 0;
+    for (int i = 0; i < n; i++) {
+        const O2nRovlEntry *r = &ents[i];
+        uint64_t at = 0, fsize = 0;
+        const uint64_t c = r->length < O2N_ROVL_CHECK ? r->length : O2N_ROVL_CHECK;
+        if (!image_file(r->path, &at, &fsize) || fsize != r->file_size ||
+            r->offset > fsize || r->length > fsize - r->offset ||
+            image_read(NULL, at + r->offset, (uint64_t)(uintptr_t)buf, c) ||
+            o2n_fnv64(O2N_FNV64_INIT, buf, c) != r->check) {
+            O2N_ERR("romfs image: %s: %s is not the file the pack was made over (0x%lx bytes, "
+                    "expected 0x%lx); its range at +0x%lx is left out",
+                    O2N_ROVL_NAME, r->path, (unsigned long)fsize, (unsigned long)r->file_size,
+                    (unsigned long)r->offset);
+            continue;
+        }
+        uint32_t k = kept++;
+        for (; k && ranges[k - 1].at > at + r->offset; k--) {
+            ranges[k] = ranges[k - 1];
+        }
+        ranges[k] = (ImageRange){at + r->offset, r->length, r->data};
+        bytes += r->length;
+    }
+    free(ents);
+    free(buf);
+    if (n < 0) {
+        O2N_ERR("romfs image: %s: %s; the game's own bytes are served", path, err);
+    }
+    if (!kept) {
+        free(ranges);
+        fsFileClose(&g_ovl_file);
+        return;
+    }
+    g_image_pack.session = g_ovl_file.s.session;
+    g_image_pack.object = g_ovl_file.s.object_id;
+    g_image_ovl = ranges;
+    g_image_novl = kept;
+    O2N_INFO("romfs image: %s: %u of %d ranges are served from it (0x%lx bytes)", O2N_ROVL_NAME,
+             kept, n, (unsigned long)bytes);
+}
+
 void o2n_romfs_overlay_start(const char *path)
 {
+    if (g_image_nparts) {
+        image_overlay_start(path);
+        return;
+    }
     const char *dev = "sdmc:";
     /* In a packed title's own RomFS: read through its data storage. */
     const bool title = title_path(path) != NULL;
