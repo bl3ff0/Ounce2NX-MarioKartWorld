@@ -4,6 +4,11 @@ What each release fixes, adds, improves or removes.
 
 ## Unreleased (this fork)
 
+- Donkey Kong Bananza: the nine speed-ups of
+  [Ounce2NX-Boost](https://github.com/RalphElMurr/Ounce2NX-Boost) 0.1.7.1.2 by
+  RalphElMurr ([what they do](docs/bananza-speedups.md)). They need the shader
+  step once more. **Merged, not played on a console with this fork yet.**
+
 Based on 0.1.7 and the changes after it up to 24 December 2026.
 
 ### Added

@@ -163,6 +163,9 @@ This profile stands on what others found and shared:
   the worker budget and the module IDs of 1.8.0
 - **RalphElMurr**: the notes and patches for 1.0.0, from about 120 runs on a
   console (pull request 1 of kbdfh98uv's repository)
+- [**RalphElMurr**](https://github.com/RalphElMurr/Ounce2NX-Boost) also for
+  Ounce2NX-Boost: the speed-ups merged here from 0.1.7.1.2, and the faster shader
+  compiler
 - [**arthur-moebios**](https://github.com/arthur-moebios/Ounce2NX): the 1.0.0
   profile this one began with, the six cores told to the game and the limit on
   the game's memory
