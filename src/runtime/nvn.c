@@ -134,7 +134,21 @@ static uint32_t nvn_tile_h(const NvnTex *t)
 {
     if (t->has_layout) {
         uint32_t th = t->layout[0] & 0xF;
-        return th <= DkTileSize_ThirtyTwoGobs ? th : DkTileSize_SixteenGobs;
+        if (th > DkTileSize_ThirtyTwoGobs) {
+            th = DkTileSize_SixteenGobs;
+        }
+        /* An asset whose larger levels were taken out of the file may still
+           name the block height of its old first level. Its data lies as the
+           levels of the whole chain do: halved while half of it still covers
+           the block rows. The rule below never gives a height this lowers,
+           so an untouched asset keeps its own. */
+        uint32_t lbh = format_block_h(t->format);
+        uint32_t lrows = ((uint32_t)(t->height > 0 ? t->height : 1) *
+                          (t->samples >= 4 ? 2u : 1u) + lbh - 1) / lbh;
+        while (th && (8u << (th - 1)) >= lrows) {
+            th--;
+        }
+        return th;
     }
     uint32_t sy = t->samples >= 4 ? 2 : 1;
     uint32_t h = (uint32_t)(t->height > 0 ? t->height : 1) * sy;

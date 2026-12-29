@@ -51,6 +51,13 @@ any game.
 |:---:|:---:|
 | ![A race](images/mario-kart-world/race.jpg) | ![The desert](images/mario-kart-world/desert.jpg) |
 
+**Scrambled textures, fixed.** Textures whose larger levels were left out kept the
+block height of the size they had before, so many were read with their rows mixed
+up: rocks and the map that colours the grass. They are read with the height
+their own size asks for now (`nvn_tile_h` in `src/runtime/nvn.c`).
+
+![The meadow of Moo Moo Meadows](images/mario-kart-world/meadow.jpg)
+
 ## Known problems
 
 - **Long sessions slow down.** The memory the game maps itself is now limited:
@@ -58,7 +65,11 @@ any game.
   grows, and it has not been found yet.
 - **Music stutters from the loading screen to the start of a race.** The game
   decodes too little audio in that time. The cause is not known yet.
-- Flat pink dots on grass.
+- **The grass near the camera is a stand-in.** The game draws it with mesh
+  shaders, which the Switch 1 does not have; before, only its pink flowers were
+  left, on bare ground. Now the simpler tufts the game uses further away start at
+  the camera (`custom_shaders/6d15c0de5ba13a04.glsl`). Rain drops hitting the
+  ground come from a mesh shader too and are still missing.
 - Not tested: other tracks, 100cc and 150cc, a whole cup, update 1.8.0 on
   this console.
 
