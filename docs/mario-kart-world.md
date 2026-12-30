@@ -31,6 +31,7 @@ The code in this repository, with the speed-ups of
 | Textures | at most 128 pixels, 256 with smaller levels | 256, read sharper |
 | Race with 24 karts, Mario Bros. Circuit, 50cc, almost to the end | 25 to 30 fps | **29.8 to 30.1 fps** in every stretch of 300 frames (`fast_cores`) |
 | The same race at CPU 1785, GPU 921, RAM 1600 MHz (no overclock) | not measured | 27.6 fps on average, 25.6 to 29.9 |
+| Race with 24 karts, Desert Hills (Flower Cup), 50cc, nearly to the end | 30.0 fps on average, 29.4 at least | the same with Ounce2NX 0.1.8 merged (two laps played) |
 | Standing still in free roam at CPU 1020, GPU 768, RAM 1600 MHz, the same scene in turns | 18.2 fps | 22.5 fps (`fast_cores`) |
 | Standing still in free roam at CPU 1785, GPU 921, RAM 1600 MHz | 27.3 fps | 29.7 fps (another place, and before the larger scene) |
 

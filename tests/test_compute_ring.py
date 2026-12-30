@@ -16,7 +16,7 @@ def cut(text,first,last):
 
 
 def ring_sources(text):
-    return {'ring_banks.inc':cut(text,'#define C0_ROW ','/* Before a draw: the vertex stage'),
+    return {'ring_banks.inc':cut(text,'#define C0_ROW ','/* Whether the vertex shader of the queue'),
             'ring_binds.inc':cut(text,'static void flush_bindings(','/* --- the big-scratch queue')}
 
 

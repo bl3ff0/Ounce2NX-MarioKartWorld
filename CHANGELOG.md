@@ -15,6 +15,10 @@ What each release fixes, adds, improves or removes.
 - Mario Kart World: **Share the work between cores** (`fast_cores`,
   `service_core = 4`). A race with 24 karts holds 30 frames per second (25 to 30
   before); at 1020 MHz free roam runs about 23% faster. One track tried.
+- [Ounce2NX](https://github.com/traumzip/Ounce2NX) 0.1.8 by traumzip is merged;
+  its own notes are below. Where both sides had changed the same part (texture
+  descriptors, command memory, thread cores) the 0.1.8 way is used, and this
+  fork's options work on top of it.
 - `tools/shaders/fast/choose.py`: makes the list of faster shaders for any game.
 - `gpu_time_seen_pct`: a game that steers its resolution for 60 frames a second
   keeps it higher at 30.
@@ -44,6 +48,106 @@ Based on 0.1.7 and the changes after it up to 24 December 2026.
   the runtime waited for the first queue.
 - `dyn_ctl` also counts what a late frame spends outside the scene, and leaves
   the scene's size alone where a smaller one does not make frames shorter.
+
+## 0.1.8
+
+Build the shader packs and titles of Pokopia, Mario Tennis Fever and Donkey Kong
+Bananza again with this version.
+
+### New
+
+- Pokopia: in-game events now work. They open by the console's date. To run any
+  event or contest right away, for example Delibird's Gift Swap or More Spores
+  for Hoppip, pick it in the settings app under Game > Event.
+- Pokopia: optional frame generation. To use it, choose your own Lossless.dll
+  from Lossless Scaling 3.2.2 or 3.3 in the desktop app.
+- Patches made by others, for example a cheat overlay's, can go in a patches.ini
+  next to a game's game.ini. If they don't fit your version of the game, they
+  are skipped and the game starts normally.
+- Settings app: the games list shows in orange when a game was built with an
+  older Ounce2NX. The version of every installed game is under Files > Details.
+- Settings app: it can now update itself, under System > Update Ounce2NX. With
+  Automatic update check on, it asks you when there is a new version.
+- Settings app: when there is a new Ounce2NX version, you can now update your
+  installed games to it right on the console. Before, you had to build and
+  install each game again from your computer. Use Files > Update title for one
+  game or System > Update titles for all of them. It needs the prod.keys of your
+  console on the SD card. The desktop app can copy them, under Console > Console
+  keys.
+- Settings app: a game shows "Rebuild recommended" when its shader pack, movies
+  or menu pictures are worth a new build on your computer. Files says which
+  ones.
+
+### Improved
+
+- Pokopia: runs better in handheld mode without overclocking, at a fixed 960x540.
+  Quiet places reach 30 FPS. In busy places like the town, the frame rate can
+  still drop because the processor is the limit.
+- Pokopia: new custom shaders for lighting, grass, anti-aliasing, brightness,
+  shadows and sharpening.
+- Pokopia: about 60 of the game's own shaders do less work, for example for
+  fog, water, glass, effects and menus.
+- Pokopia: sound, daylight and loading new areas need less of the processor.
+- Donkey Kong Bananza: runs about 10% faster in busy places.
+- Games start a bit faster, most of all games with loose files on the SD card.
+- The log of the last crash is now kept as crash.log.
+- Settings app: "Uninstall game" is now called "Remove all files". It deletes the
+  game's files on the SD card, the installed title stays.
+- Settings app: the choices of "4th CPU core" are now called Ounce2NX and
+  Ounce2NX + game.
+
+### Fixed
+
+- Mario Tennis Fever: the 3D grass is now drawn.
+- Pokopia: FSR 1 and Bilinear + sharpening now also work with dynamic resolution
+  off. Before, they did nothing there and the picture was only stretched.
+- Windows app: shader packs for Donkey Kong Bananza were missing a speed-up,
+  so the game ran slower, most of all on the map.
+- Donkey Kong Bananza: fixed a crash while loading after a long session.
+- Donkey Kong Bananza: frame generation now also works at 1280x720 and with
+  Upscaling set to None.
+- Fixed black flicker in some games.
+- Fixed a crash in games that use the console's built-in fonts for their text.
+- Fixed a crash in some games when leaving an area.
+- Fixed a crash with error 2011-0301 in games that check for a controller with
+  Switch 2 vibration.
+- Fixed crashes in games that use some CPU instructions the Switch 1 doesn't
+  have or handles differently.
+- When the GPU driver runs out of memory, the game closes before the whole
+  console can crash.
+- Games with very large program files no longer stop at boot.
+- Some games no longer hang at the start.
+- Games that save temporary files or check their memory use no longer stop at
+  the start.
+- Fixed a freeze in games that send a lot of work to the GPU at once.
+- Fixed a freeze after about a minute in some games with Diagnostics on.
+- Fixed a rare case where a game showed as corrupted after installing a newer
+  update.
+- Games with more than 32 DLC now get up to 128. Build the title again for it.
+- A game that had an update and is installed again as a full title no longer
+  asks for a software update. Install it again with the new settings app.
+- Settings app: "Delete logs" now says "Close the game first" while a game is
+  running. Before, it failed and told you to check the SD card.
+- Settings app: removing a game's files no longer deletes its NSP in the install
+  folder of the SD card.
+- Desktop app: the shader step no longer stops with "Dictionary mismatch" on
+  some games.
+- Desktop app: the movie step also works with ffmpeg versions before 5.1.
+- Desktop app: Extract now accepts NUP files that have the update packed into
+  the base game.
+- Desktop app: Extract now also accepts NUP files packed with LZ4.
+
+## 0.1.7.1
+
+Donkey Kong Bananza: make the menu pictures again with this version, then
+build the full title. Its shader pack and movies stay valid.
+
+### Fixed
+
+- Donkey Kong Bananza: the game no longer crashes in the closet and the
+  Status tab.
+- Windows app: no more "Access is denied" error after it was once started as
+  administrator.
 
 ## 0.1.7
 

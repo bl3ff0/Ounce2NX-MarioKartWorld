@@ -96,7 +96,7 @@ To hide experimental games in the desktop app, turn off **Settings** >
   console the first time
 - Optional: a USB cable, for installs and copies
 - Optional: `Lossless.dll` from your own copy of Lossless Scaling 3.2.2 or
-  3.3, for frame generation in Donkey Kong Bananza
+  3.3, for frame generation in Donkey Kong Bananza and Pokopia
 
 ## Getting started
 
@@ -134,6 +134,7 @@ in [docs/usage.md](docs/usage.md).
 - [docs/usage.md](docs/usage.md): the command line tools
 - [docs/building.md](docs/building.md): building from source
 - [docs/profile.md](docs/profile.md): game profiles
+- [docs/patches.md](docs/patches.md): your own patches, for example a cheat overlay's
 - [docs/faq.md](docs/faq.md): questions and answers
 - [docs/mario-kart-world.md](docs/mario-kart-world.md): Mario Kart World
 - [docs/mario-kart-world-hardware.md](docs/mario-kart-world-hardware.md): test
@@ -145,8 +146,9 @@ in [docs/usage.md](docs/usage.md).
 
 Only use dumps of games you own, on a console you own.
 
-Ounce2NX contains no game files, keys or Nintendo code. Your keys stay on
-your PC and are only used to pack the title. What you build from your dump
+Ounce2NX contains no game files, keys or Nintendo code. Your keys are only used
+to pack and update your titles. They stay on your PC, unless you copy them to
+your console to update titles there. What you build from your dump
 (titles, shader packs, movie packs) contains game data, so don't share it.
 The same goes for the frame generation file made from your `Lossless.dll`:
 Ounce2NX contains nothing from Lossless Scaling.
@@ -223,6 +225,9 @@ This profile stands on what others found and shared:
 - [libvpx](https://chromium.googlesource.com/webm/libvpx): movie decoding
 - [AMD FidelityFX Super Resolution 1](https://github.com/GPUOpen-Effects/FidelityFX-FSR):
   upscaling
+- [Mesa](https://gitlab.freedesktop.org/mesa/mesa)'s NAK compiler,
+  Ryujinx's decoder tables and yuzu's instruction list: the encoding of
+  Maxwell's image atomics
 - Timothy Lottes' FXAA 3.11: the anti-aliasing algorithm
 - [borealis](https://github.com/xfangfang/borealis): the settings app and
   desktop app UI

@@ -415,6 +415,7 @@ static bool pmap_run(uint32_t vslot, NvnPoolHost *v, VpRun *e)
                 "0x%x",
                 vslot, (unsigned long)e->r.size, e->r.pslot, (unsigned long)(v->gpu + e->r.voff),
                 res);
+        o2n_nv_out_of_memory("a mapping for a virtual memory pool");
     }
     return e->pmap;
 }
@@ -491,6 +492,7 @@ static uint32_t run_map(uint32_t vslot, NvnPoolHost *v, struct NvnVPool *vp, con
         O2N_ERR("NVN: virtual memory pool %u: no nvmap handle over 0x%lx bytes of pool %u: 0x%x "
                 "(%u live, %u reused)",
                 vslot, (unsigned long)r->size, r->pslot, res, g_vp_map_live, g_vp_map_reused);
+        o2n_nv_out_of_memory("an nvmap handle for a virtual memory pool");
         return k_fail;
     }
     if (__atomic_load_n(&v->vpitch, __ATOMIC_ACQUIRE) && !pmap_run(vslot, v, e)) {
@@ -717,18 +719,23 @@ uint32_t o2n_nvn_vmap(uint32_t slot, const NvnVmapReq *q, uint32_t n)
                and either the CPU may not touch them or the GPU reaches them
                only through virtual pools (a CPU touch commits them, the data
                stays): they are mapped when the first texture or buffer over
-               them is made. */
+               them is made. vpend is up while vraw is looked at: a game
+               thread that takes an address now either sees it and asks the
+               service thread, or has set vraw before (slot_range_addr). */
             bool big = vp->lazy && !__atomic_load_n(&v->vpitch, __ATOMIC_ACQUIRE) &&
                        !vp->xplain && (p->flags & NVN_POOL_GPU_NO_ACCESS) &&
                        p->size >= VP_BIG_TILES;
             for (int x = 1; x < XR_N; x++) {
                 big = big && !vp->xgpu[x]; /* not under depth textures (shadow maps) */
             }
+            __atomic_add_fetch(&v->vpend, 1, __ATOMIC_SEQ_CST);
+            __atomic_thread_fence(__ATOMIC_SEQ_CST);
             bool defer = g_nvn_gb_test != 2 &&
                          (big || !__atomic_load_n(&v->vraw, __ATOMIC_ACQUIRE)) &&
                          (p->flags & (NVN_POOL_CPU_NO_ACCESS | NVN_POOL_GPU_NO_ACCESS)) &&
                          o2n_nvn_uncommitted((uint64_t)(uintptr_t)(p->cpu + r.poff), r.size) != 0;
             uint32_t rc = defer ? run_pending(v, vp, &r) : run_map(slot, v, vp, &r);
+            __atomic_sub_fetch(&v->vpend, 1, __ATOMIC_RELEASE);
             if (rc) {
                 return rc;
             }
