@@ -33,8 +33,11 @@ The code in this repository, with the speed-ups of
 | The same race at CPU 1785, GPU 921, RAM 1600 MHz (no overclock) | not measured | 27.6 fps on average, 25.6 to 29.9 |
 | Race with 24 karts, Desert Hills (Flower Cup), 50cc, nearly to the end | 30.0 fps on average, 29.4 at least | the same with Ounce2NX 0.1.8 merged (two laps played) |
 | Star Cup, all four races and the award scene, 50cc, 32 minutes in one go | frame rates fell to 20 to 25 in long sessions | 29.4 fps on average, no crash, free memory steady |
-| Races that drive into a new area | the picture stood still for 1.8 s, 5 times in those 32 minutes | none in two races so far; 27 to 30 fps while the area loads |
+| Races that drive into a new area | the picture stood still for 1.8 s, 5 times in those 32 minutes | none in a session of 55 minutes (11 avoided); 24 to 30 fps while the area loads |
 | Crown City (Mushroom Cup) | about 25 fps | 27 to 31 fps |
+| Mushroom Cup, all four races and the award scene, 50cc | not tried | about 30 fps on the tracks, 23 to 28 for moments between them, no crash |
+| Shell Cup, first two races, 150cc | not tried | 30 fps on the beach, 27 to 30 in the savanna |
+| Shell Cup, third race: Crown City at night, 150cc | not tried | **17 to 28 fps**: all four cores are full (38 to 42 ms a frame where 30 fps leaves 33) |
 | DK Pass at CPU 1785, GPU 921, RAM 1600 MHz (no overclock) | not measured | 27 fps on average: the CPU is full |
 | Standing still in free roam at CPU 1020, GPU 768, RAM 1600 MHz, the same scene in turns | 18.2 fps | 22.5 fps (`fast_cores`) |
 | Standing still in free roam at CPU 1785, GPU 921, RAM 1600 MHz | 27.3 fps | 29.7 fps (another place, and before the larger scene) |
@@ -101,7 +104,7 @@ made the same way but were not watched.
   left, on bare ground. Now the simpler tufts the game uses further away start at
   the camera (`custom_shaders/6d15c0de5ba13a04.glsl`). Rain drops hitting the
   ground come from a mesh shader too and are still missing.
-- Not tested: other tracks, 100cc and 150cc, a whole cup, update 1.8.0 on
+- Not tested: other tracks, 100cc, the end of the Shell Cup, update 1.8.0 on
   this console.
 
 The runtime here still holds diagnostics that a finished version will not have.
