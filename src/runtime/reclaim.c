@@ -1852,6 +1852,19 @@ static uint64_t g_cold_at;
    [2] chunks read and [3] packed a round, and a round every [4] ms. */
 uint32_t g_o2n_own_short[5] = {320, 5, 384, 48, 120};
 static bool g_cold_short;
+/* The last lap found next to nothing to pack: while [0] MiB or more are free
+   (live) the looks go on at a slow pace, COLD_CALM_LOOKS chunks every
+   COLD_CALM_NS. They read memory the game's threads work in: with a kart
+   standing still in Mario Kart World at 1020 MHz, about 2% of the frame rate. */
+uint32_t g_o2n_cold_calm_mib = 96;
+#define COLD_CALM_LOOKS 48u
+#define COLD_CALM_NS (500ull * 1000000ull)
+static bool g_cold_calm;
+
+static bool cold_calm(void)
+{
+    return g_cold_calm && free_bytes() >= (uint64_t)g_o2n_cold_calm_mib << 20;
+}
 
 static void cold_chunk(uint64_t c, uint32_t now, uint32_t *packs, bool *full)
 {
@@ -2084,7 +2097,9 @@ void o2n_reclaim_cold_tick(void)
     const u64 t0 = armGetSystemTick();
     if (!g_o2n_own_cold[0] || !g_ready || !g_own_on || !g_own_hi || !o2n_zown_kept_on() ||
         armTicksToNs(t0 - last) <
-            (g_cold_short ? g_o2n_own_short[4] * 1000000ull : COLD_EVERY_NS) ||
+            (cold_calm()    ? COLD_CALM_NS
+             : g_cold_short ? g_o2n_own_short[4] * 1000000ull
+                            : COLD_EVERY_NS) ||
         free_bytes() >= (uint64_t)g_o2n_own_cold[1] << 20 ||
         resource_left() <= RECLAIM_RESOURCE_SPARE || oom_hurry(true)) {
         return;
@@ -2107,6 +2122,9 @@ void o2n_reclaim_cold_tick(void)
         uint32_t looks = g_cold_short ? g_o2n_own_short[2] : g_o2n_own_cold[3],
                  packs = g_cold_short ? g_o2n_own_short[3] : g_o2n_own_cold[4],
                  skips = COLD_SKIP;
+        if (cold_calm() && looks > COLD_CALM_LOOKS) {
+            looks = COLD_CALM_LOOKS;
+        }
         bool full = false, end = false;
         uint64_t at = g_cold_at >= g_own_lo && g_cold_at < g_own_hi ? g_cold_at : g_own_lo;
         while (!end && at < g_own_hi) {
@@ -2142,6 +2160,11 @@ void o2n_reclaim_cold_tick(void)
         if (at >= g_own_hi) {
             at = g_own_lo;
             g_o2n_own_cold_stat[9]++;
+            static uint64_t read, packed; /* at the lap's start */
+            g_cold_calm = (g_o2n_own_cold_stat[3] - packed) * 64u <
+                          g_o2n_own_cold_stat[1] - read;
+            read = g_o2n_own_cold_stat[1];
+            packed = g_o2n_own_cold_stat[3];
         }
         g_cold_at = at;
     }
