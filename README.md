@@ -45,7 +45,7 @@ game's shaders for its GPU.
 
 | | |
 |---|---|
-| **Frame rate** | 30 most of the time in ten minutes of free roam, about 25 in the city (before the latest change); 30 in a race with 24 karts, one track |
+| **Frame rate** | overclocked, about 30 in races with 24 karts (29.4 on average over a whole Grand Prix), 27 to 31 in the city; about 27 at the console's own clocks |
 | **Long sessions** | **20 to 28 and a visibly worse picture** in the pre-release; not played again for that long since |
 | **Picture** | 1280x720 output, the scene 832x464 to 1280x720 as the GPU has time. The pre-release stayed at the smallest size |
 | **Game version** | 1.0.0, from your own dump |

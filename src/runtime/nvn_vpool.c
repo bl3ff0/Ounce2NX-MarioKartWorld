@@ -557,8 +557,10 @@ static void cut(uint32_t vslot, NvnPoolHost *v, struct NvnVPool *vp, uint64_t lo
         }
         if (!idled) {
             /* The run's pages go from every range, also when nothing of it
-               is mapped again: the GPU must be done with them. */
-            idle_queues();
+               is mapped again: the GPU must be done with them. A queue that
+               stands at an event cannot use them before the parts are back:
+               this thread sends what lets it go on. */
+            (void)o2n_nvn_queues_idle();
             idled = true;
         }
         run_unmap(v, vp, i);

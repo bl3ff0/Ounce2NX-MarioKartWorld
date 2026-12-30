@@ -15,6 +15,10 @@ What each release fixes, adds, improves or removes.
 - Mario Kart World: **Share the work between cores** (`fast_cores`,
   `service_core = 4`). A race with 24 karts holds 30 frames per second (25 to 30
   before); at 1020 MHz free roam runs about 23% faster. One track tried.
+- Mario Kart World: the picture no longer stands still for 1.8 seconds now and
+  then when a race drives into a new area (5 times in 32 minutes before). To
+  swap pages of a virtual memory pool the runtime waited for every GPU queue,
+  also for one that waited for a signal only the runtime itself could send.
 - Mario Kart World: `yield_sleep = spinning` (0.1.8), and the search for memory
   to compress slows down when it finds next to nothing. Together about 3% more
   frames per second in one still scene at 1020 MHz, measured in turns; the

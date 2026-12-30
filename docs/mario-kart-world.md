@@ -32,6 +32,10 @@ The code in this repository, with the speed-ups of
 | Race with 24 karts, Mario Bros. Circuit, 50cc, almost to the end | 25 to 30 fps | **29.8 to 30.1 fps** in every stretch of 300 frames (`fast_cores`) |
 | The same race at CPU 1785, GPU 921, RAM 1600 MHz (no overclock) | not measured | 27.6 fps on average, 25.6 to 29.9 |
 | Race with 24 karts, Desert Hills (Flower Cup), 50cc, nearly to the end | 30.0 fps on average, 29.4 at least | the same with Ounce2NX 0.1.8 merged (two laps played) |
+| Star Cup, all four races and the award scene, 50cc, 32 minutes in one go | frame rates fell to 20 to 25 in long sessions | 29.4 fps on average, no crash, free memory steady |
+| Races that drive into a new area | the picture stood still for 1.8 s, 5 times in those 32 minutes | none in two races so far; 27 to 30 fps while the area loads |
+| Crown City (Mushroom Cup) | about 25 fps | 27 to 31 fps |
+| DK Pass at CPU 1785, GPU 921, RAM 1600 MHz (no overclock) | not measured | 27 fps on average: the CPU is full |
 | Standing still in free roam at CPU 1020, GPU 768, RAM 1600 MHz, the same scene in turns | 18.2 fps | 22.5 fps (`fast_cores`) |
 | Standing still in free roam at CPU 1785, GPU 921, RAM 1600 MHz | 27.3 fps | 29.7 fps (another place, and before the larger scene) |
 
@@ -41,8 +45,8 @@ thread, while two other cores had nothing to do. Now it waits less than 1 ms. Th
 part for the game's threads is RalphElMurr's (in `fast_ahead` for Donkey Kong
 Bananza); the graphics thread on any free core is new here (`service_core = 4`).
 
-The CPU still sets the limit at the console's normal 1020 MHz. The city, which
-stayed near 25 fps before, has not been measured again.
+The CPU still sets the limit at the console's normal clocks. Frame rates in this
+table without clocks were measured overclocked (CPU 2295, GPU 1267, RAM 2133 MHz).
 
 The faster shaders come from your own dump: the shader step also makes
 `shaders.fast.pack`. `tools/shaders/fast/choose.py` makes the list it needs, for

@@ -34552,6 +34552,79 @@ uint32_t o2n_nvn_event_unstick(void)
     return still;
 }
 
+/* Whether a list of queue qi that is out waits for an event whose word does
+   not satisfy it yet; *h takes in how far the queue and those words are. */
+static bool ev_unmet(uint32_t qi, uint64_t *h)
+{
+    const QueueRing *r = &g_rings[qi];
+    const uint32_t newest = newest_passed(r, r->seq);
+    const uint32_t n = g_ev_log[qi].n;
+    bool unmet = false;
+    *h = (*h ^ newest) * 0x100000001b3ull;
+    for (uint32_t k = n > EV_LOG ? n - EV_LOG : 0; k < n; k++) {
+        const EvOp *e = &g_ev_log[qi].op[k % EV_LOG];
+        if (e->seq >= r->seq || (newest != ~0u && (int32_t)(e->seq - newest) <= 0)) {
+            continue; /* not sent yet, or passed */
+        }
+        uint32_t *w = (uint32_t *)(uintptr_t)gpu_cpu_any(e->gpu, 4);
+        if (!w) {
+            continue;
+        }
+        armDCacheFlush(w, 4);
+        const uint32_t now = __atomic_load_n(w, __ATOMIC_ACQUIRE);
+        *h = (*h ^ now) * 0x100000001b3ull;
+        unmet |= e->wait && !(e->mode ? (int32_t)(now - e->value) >= 0 : now == e->value);
+    }
+    return unmet;
+}
+
+/* Service thread: waits until the game's queues are idle, but not for a queue
+   that stands at an event only a list still to be sent can signal: this thread
+   sends it, so the wait never ended by itself (Mario Kart World stood 1.8 s,
+   until o2n_nvn_event_unstick, whenever it swapped pages of a virtual pool at
+   the wrong moment). True: all are idle. False: those left have not moved for
+   EV_STAND_NS with nothing else running, and cannot until this thread sends
+   more. */
+#define EV_STAND_NS (4ull * 1000000ull)
+uint32_t g_o2n_ev_stood; /* read live */
+
+bool o2n_nvn_queues_idle(void)
+{
+    uint64_t last = 0, since = armGetSystemTick();
+    for (;;) {
+        uint32_t left = 0;
+        uint64_t h = 0xcbf29ce484222325ull;
+        for (uint32_t qi = 0; qi < NVN_MAX_QUEUES; qi++) {
+            DkQueue dq = g_nvn.queues[qi].q;
+            if (!dq) {
+                continue;
+            }
+            if (ev_wait_ahead(&g_rings[qi]) && !dkQueueIsInErrorState(dq) && ev_unmet(qi, &h)) {
+                left |= 1u << qi;
+            } else {
+                dkQueueWaitIdle(dq);
+            }
+        }
+        if (!left) {
+            return true;
+        }
+        const uint64_t now = armGetSystemTick();
+        if (h != last) {
+            last = h;
+            since = now;
+        } else if (armTicksToNs(now - since) >= EV_STAND_NS) {
+            const uint32_t c = g_o2n_ev_stood++;
+            if (c < 16 || !(c & (c - 1))) {
+                O2N_INFO("NVN: queues 0x%x stand at events not signalled yet; going on without "
+                         "them (%u times)",
+                         left, c + 1);
+            }
+            return false;
+        }
+        svcSleepThread(200000);
+    }
+}
+
 /* The run watchdog's heartbeat line: each queue's newest list the GPU
    passed and the lists sent, and, with gpu_marks, the last mark it passed
    and the work after it. */
