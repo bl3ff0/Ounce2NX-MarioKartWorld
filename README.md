@@ -46,16 +46,16 @@ game's shaders for its GPU.
 | | |
 |---|---|
 | **Frame rate** | overclocked, about 30 in races with 24 karts (29.4 on average over a whole Grand Prix), 27 to 31 in the city by day and 17 to 28 in the city at night with 150cc; about 27 at the console's own clocks |
-| **Long sessions** | **20 to 28 and a visibly worse picture** in the pre-release; not played again for that long since |
-| **Picture** | 1280x720 output, the scene 832x464 to 1280x720 as the GPU has time. The pre-release stayed at the smallest size |
+| **Long sessions** | **20 to 28 and a visibly worse picture** in the first pre-release. Since then 32 minutes in one go: 29.4 on average, no crash |
+| **Picture** | 1280x720 output, the scene 832x464 to 1280x720 as the GPU has time. The first pre-release stayed at the smallest size |
 | **Game version** | 1.0.0, from your own dump |
 | **Tested on** | one Switch OLED with 4 GB of RAM, [overclocked](docs/mario-kart-world-hardware.md) |
 | **Not tested** | stock clocks, the first Switch (Erista), a docked console, the Lightning Cup, the last races of the Banana and Leaf Cups, update 1.8.0 on this console |
 
 > [!NOTE]
-> The figures above are for the code in this repository, 29 December 2026. The
-> pre-release is older: it has none of the faster shaders, sharper textures and
-> larger scene.
+> The figures above are for the code of the pre-release 0.1.8-mkw.2, measured on
+> builds of it between 29 December 2026 and 1 January 2027. The first pre-release
+> (0.1.7-mkw.1) has none of the faster shaders, sharper textures and larger scene.
 
 > [!IMPORTANT]
 > These results need overclocking. Recommended now: CPU 1963 MHz, GPU 1152 MHz,

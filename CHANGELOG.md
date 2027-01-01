@@ -2,7 +2,7 @@
 
 What each release fixes, adds, improves or removes.
 
-## Unreleased (this fork)
+## 0.1.8-mkw.2 (this fork)
 
 - Donkey Kong Bananza: the nine speed-ups of
   [Ounce2NX-Boost](https://github.com/RalphElMurr/Ounce2NX-Boost) 0.1.7.1.2 by

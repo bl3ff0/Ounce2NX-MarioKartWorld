@@ -15,10 +15,10 @@ On a Switch OLED (4 GB), [overclocked](mario-kart-world-hardware.md): CPU
 | Animations before and after a race | complete, no missing scenery (one track, with a limit of 1280) |
 | Long session (about 47,000 frames) | **23 to 28 fps and a visibly worse picture; 30-70 MiB of memory free** |
 
-The pre-release title itself was driven in free roam for about 40 seconds, at
+The first pre-release (0.1.7-mkw.1) itself was driven in free roam for about 40 seconds, at
 30 fps; the rest was measured on an earlier build of the same runtime.
 
-### After the pre-release, 29 December 2026
+### After the first pre-release, from 29 December 2026 (0.1.8-mkw.2)
 
 The code in this repository, with the speed-ups of
 [Ounce2NX-Boost](https://github.com/RalphElMurr/Ounce2NX-Boost) by RalphElMurr:
