@@ -134,8 +134,14 @@ parts of the tracks. Windows of 300 frames, the first race left out:
 - Newer versions of Horizon OC keep a game's profile in
   `/config/horizon-oc/profiles/<title ID>.ini`, section `[values]`, with the same
   keys as above.
-- Not tried at these clocks: the other cups, 100cc and 150cc, long sessions. The
-  city at night with 150cc ran at 17 to 28 even at 2295 / 1267 / 2133.
+- At the recommended clocks, **on battery**, 24 karts, 1 January 2027, one window every
+  12 seconds: Banana Cup at 100cc (two races and part of the third, 15 minutes) 29.8
+  median, 26.8 lowest; Leaf Cup at 150cc (three races and the start of the fourth, 17
+  minutes) 29.5 median, 25.4 lowest. The drops are mostly on the long roads between
+  two tracks. At most 46 C; 86 to 74% of the battery in the second one.
+- Not tried at these clocks: the Flower, Star, Shell and Lightning Cups, sessions
+  longer than about 20 minutes. The city at night with 150cc ran at 17 to 28 even
+  at 2295 / 1267 / 2133.
 
 Reports from other consoles are welcome in the
 [issues](https://github.com/bl3ff0/Ounce2NX-MarioKartWorld/issues): write the

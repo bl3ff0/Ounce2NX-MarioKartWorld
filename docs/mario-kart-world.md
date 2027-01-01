@@ -40,6 +40,7 @@ The code in this repository, with the speed-ups of
 | Shell Cup, third race: Crown City at night, 150cc | not tried | **17 to 28 fps**: all four cores are full (38 to 42 ms a frame where 30 fps leaves 33) |
 | DK Pass at CPU 1785, GPU 921, RAM 1600 MHz (no overclock) | not measured | 27 fps on average: the CPU is full |
 | Mushroom Cup, first three races to the finish and the results, and part of the fourth, 50cc, twice, 1 January 2027, clocks changed on the way | see above | 30 fps in the first race at every clock tried; then 27.5 to 30 at CPU 1785 to 1963 with RAM 2133, 24 to 29 with RAM 1600 ([table](mario-kart-world-hardware.md#recommended-clocks-and-the-lowest-that-hold-up)). One of 78 pictures taken on the way was black behind the race display, in a spot where a fall is likely; not seen again there in the second drive |
+| Banana Cup at 100cc and Leaf Cup at 150cc, 1 January 2027, CPU 1963, GPU 1152, RAM 2133 MHz, on battery | not tried | 29.8 and 29.5 fps, the lowest 12 seconds 26.8 and 25.4; no errors that were not known, the picture complete in all 62 photos taken on the way |
 | Standing still in free roam at CPU 1020, GPU 768, RAM 1600 MHz, the same scene in turns | 18.2 fps | 22.5 fps (`fast_cores`) |
 | Standing still in free roam at CPU 1785, GPU 921, RAM 1600 MHz | 27.3 fps | 29.7 fps (another place, and before the larger scene) |
 
@@ -105,8 +106,8 @@ made the same way but were not watched.
   left, on bare ground. Now the simpler tufts the game uses further away start at
   the camera (`custom_shaders/6d15c0de5ba13a04.glsl`). Rain drops hitting the
   ground come from a mesh shader too and are still missing.
-- Not tested: other tracks, 100cc, the end of the Shell Cup, update 1.8.0 on
-  this console.
+- Not tested: the Lightning Cup, the last races of the Shell, Banana and Leaf
+  Cups, update 1.8.0 on this console.
 
 The runtime here still holds diagnostics that a finished version will not have.
 

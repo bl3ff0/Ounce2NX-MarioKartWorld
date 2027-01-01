@@ -50,7 +50,7 @@ game's shaders for its GPU.
 | **Picture** | 1280x720 output, the scene 832x464 to 1280x720 as the GPU has time. The pre-release stayed at the smallest size |
 | **Game version** | 1.0.0, from your own dump |
 | **Tested on** | one Switch OLED with 4 GB of RAM, [overclocked](docs/mario-kart-world-hardware.md) |
-| **Not tested** | stock clocks, the first Switch (Erista), a docked console, 100cc, the Flower, Banana, Leaf and Lightning Cups, update 1.8.0 on this console |
+| **Not tested** | stock clocks, the first Switch (Erista), a docked console, the Lightning Cup, the last races of the Banana and Leaf Cups, update 1.8.0 on this console |
 
 > [!NOTE]
 > The figures above are for the code in this repository, 29 December 2026. The
