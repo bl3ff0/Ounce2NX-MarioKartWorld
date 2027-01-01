@@ -23,6 +23,28 @@ What each release fixes, adds, improves or removes.
   to compress slows down when it finds next to nothing. Together about 3% more
   frames per second in one still scene at 1020 MHz, measured in turns; the
   turns differ by almost as much, so take it as a small gain.
+- Every game: a loading thread that holds the runtime's slot lock is raised for
+  as long as it holds it, and the graphics thread makes a texture without that
+  lock. A precaution, not a proven fix: see the known problem below.
+- Every game: a thread of the game could keep a priority it had only borrowed.
+  When the runtime brings back compressed memory of the game's own, it raises the
+  thread that asked and puts its priority back afterwards. It put back the one the
+  thread ran at, also when that came from a mutex another thread waited for, and
+  the thread kept it for good. In Splatoon Raiders a worker then held core 0 while
+  the other cores were half idle: at 1785/1152/2133 MHz (CPU/GPU/RAM) the first
+  mission ran at 30 frames per second and the second at 26 to 29. With the fix three
+  missions in a row held 30, apart from the first 40 seconds or so of each (28 to
+  29.5) and the loading. One island (Cratere Farno) tried.
+  Mario Kart World has the same code; see its page for what was played.
+- Every game: a thread that has done nothing but yield for over 100 ms sleeps
+  500 us at a time. While a file was read from the SD card, the game's waiting
+  threads kept all four cores busy, also the one the console's own services need.
+- Known problem, probable cause found: a start of Splatoon Raiders can stop while
+  the game loads, before the title (graphics calls give up after 20 seconds,
+  and the game freezes or closes). Seen twice in about 24 starts. In one long
+  stop that was logged, a file read took 166 seconds while waiting threads kept every
+  core busy; the change above is meant for that. Not seen since, but it was rare, so
+  this is not proven. Starting the game again gets past it. Mario Kart World has not shown it.
 - [Ounce2NX](https://github.com/traumzip/Ounce2NX) 0.1.8 by traumzip is merged;
   its own notes are below. Where both sides had changed the same part (texture
   descriptors, command memory, thread cores) the 0.1.8 way is used, and this

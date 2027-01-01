@@ -39,6 +39,7 @@ The code in this repository, with the speed-ups of
 | Shell Cup, first two races, 150cc | not tried | 30 fps on the beach, 27 to 30 in the savanna |
 | Shell Cup, third race: Crown City at night, 150cc | not tried | **17 to 28 fps**: all four cores are full (38 to 42 ms a frame where 30 fps leaves 33) |
 | DK Pass at CPU 1785, GPU 921, RAM 1600 MHz (no overclock) | not measured | 27 fps on average: the CPU is full |
+| Mushroom Cup, first three races to the finish and the results, and part of the fourth, 50cc, twice, 1 January 2027, clocks changed on the way | see above | 30 fps in the first race at every clock tried; then 27.5 to 30 at CPU 1785 to 1963 with RAM 2133, 24 to 29 with RAM 1600 ([table](mario-kart-world-hardware.md#recommended-clocks-and-the-lowest-that-hold-up)). One of 78 pictures taken on the way was black behind the race display, in a spot where a fall is likely; not seen again there in the second drive |
 | Standing still in free roam at CPU 1020, GPU 768, RAM 1600 MHz, the same scene in turns | 18.2 fps | 22.5 fps (`fast_cores`) |
 | Standing still in free roam at CPU 1785, GPU 921, RAM 1600 MHz | 27.3 fps | 29.7 fps (another place, and before the larger scene) |
 

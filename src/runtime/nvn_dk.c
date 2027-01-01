@@ -31,6 +31,7 @@
 
 #include "nvn_priv.h"
 #include "oc_shaders.h"
+#include "o2n/yield.h"
 #include "o2n/leaf.h"
 #include "o2n/occl.h"
 #include "o2n/rpace.h"
@@ -7267,13 +7268,15 @@ static uint32_t tex_init(NvnCall *c)
             }
         }
         if (blk) {
-            static uint32_t gen; /* under g_nvn.lock */
+            /* o2n-local: only this thread takes and frees texture slots, so
+               it needs no lock. It took g_nvn.lock here: with the holder kept
+               off its core by a thread that waited for this very texture,
+               everything stood until calls gave up after 20 s. */
+            static uint32_t gen;
             NvnTexHost *e = &blk[at % NVN_TEX_BLOCK];
-            o2n_spin_lock(&g_nvn.lock);
             memset(e, 0, sizeof(*e));
             e->used = 1;
             e->gen = ++gen ? gen : ++gen; /* never 0 */
-            o2n_spin_unlock(&g_nvn.lock);
             o2n_slotmap_take(g_tex_map, at);
             slot = at + 1;
         }
@@ -31626,6 +31629,15 @@ static void fp_cpu_log(uint64_t n)
                      ? "; yield_sleep now spinning"
                      : "; yield_sleep now always",
                  D10(ds * 10 / n), D10(each_us10));
+        extern uint64_t g_o2n_long_yields; /* o2n-local (gate.c) */
+        static uint64_t long_was;
+        const uint64_t long_now = __atomic_load_n(&g_o2n_long_yields, __ATOMIC_RELAXED);
+        if (long_now != long_was) {
+            O2N_INFO("frame pacing:   %lu yields of threads that only waited for over %u ms slept "
+                     "%u us each", (unsigned long)(long_now - long_was),
+                     (unsigned)(O2N_YIELD_LONG_NS / 1000000), (unsigned)(O2N_YIELD_LONG_SLEEP_NS / 1000));
+            long_was = long_now;
+        }
         const uint64_t dsp = sp.sleeps - sp_was.sleeps, dlong = sp.lasted - sp_was.lasted;
         if (dsp || sp.held != sp_was.held) {
             char last[160] = "";

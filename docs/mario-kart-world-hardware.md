@@ -107,8 +107,36 @@ video_capture = on
 in handheld all the same. `video_capture = on` is needed for the console's own
 recordings and takes memory away from the game: `off` was not measured here.
 
-## With less than this
+## Recommended clocks, and the lowest that hold up
 
-Not tested. Reports from other consoles are welcome in the
+Measured on 1 January 2027 with the code of this branch, Horizon OC with governor
+`257`, plugged in. The Mushroom Cup at 50cc with 24 karts was driven twice up to
+its last race, and the clocks changed every 50 seconds or so, so each row saw other
+parts of the tracks. Windows of 300 frames, the first race left out:
+
+| CPU / GPU / RAM (MHz) | Frames per second, median | Lowest window | Largest scene, lines (median) |
+|---|---|---|---|
+| **1963 / 1152 / 2133, recommended** | 29.9 | 28.0 | 620 |
+| 1963 / 921 / 2133 | 29.9 | 27.2 | 560 |
+| 1785 / 1152 / 2133 | 29.5 | 27.5 | 608 |
+| **1785 / 921 / 2133, the lowest that still makes sense** | 29.1 | 26.3 | 562 |
+| 1785 / 921 / 1600 | 28.0 | 24.3 | 512 |
+| 1581 / 1152 / 2133 | 27.7 | 25.4 | 570 |
+| 1963 / 921 / 1600 | 26.9 | 25.5 | 506 |
+
+- **Mario Bros. Circuit, the first race, runs at 30 with every row above.**
+- The long roads between the tracks and the city want fast RAM first, then the CPU. No row held
+  30 there without a drop.
+- A faster GPU buys a sharper picture, not more frames.
+- The profile asks for 1268 MHz of GPU; with Horizon OC's newer version the console
+  stayed at 1152. Why was not looked into.
+- On battery Horizon OC holds the GPU at 768 MHz unless `uncapped_clocks=1` is set.
+- Newer versions of Horizon OC keep a game's profile in
+  `/config/horizon-oc/profiles/<title ID>.ini`, section `[values]`, with the same
+  keys as above.
+- Not tried at these clocks: the other cups, 100cc and 150cc, long sessions. The
+  city at night with 150cc ran at 17 to 28 even at 2295 / 1267 / 2133.
+
+Reports from other consoles are welcome in the
 [issues](https://github.com/bl3ff0/Ounce2NX-MarioKartWorld/issues): write the
 model, the clocks, the track and the frame rate.

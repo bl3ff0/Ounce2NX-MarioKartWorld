@@ -58,7 +58,9 @@ game's shaders for its GPU.
 > larger scene.
 
 > [!IMPORTANT]
-> These results need overclocking: CPU 2295 MHz, GPU 1267 MHz, RAM 2133 MHz.
+> These results need overclocking. Recommended now: CPU 1963 MHz, GPU 1152 MHz,
+> RAM 2133 MHz; CPU 1785 / GPU 921 / RAM 2133 is nearly as smooth and less sharp.
+> The older figures were measured at 2295 / 1267 / 2133.
 > The settings and the risks are in
 > [Hardware and overclock](docs/mario-kart-world-hardware.md). What does not
 > work yet: [known problems](docs/mario-kart-world.md#known-problems).
